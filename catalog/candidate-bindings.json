@@ -1,0 +1,13 @@
+{
+  "schema": "bible3d.candidate-bindings/1",
+  "entries": [
+    {
+      "catalog_id": "B3D-TAB-001",
+      "asset_id": "bronze-altar",
+      "hypothesis_id": "altar-hypothesis-a",
+      "recipe_sha256": "4dc1b5971f2705b0440c2c89d249591b7843af82c2f8888a8d7b58e55ab816cf",
+      "disposition": "CANDIDATE_UNREVIEWED"
+    }
+  ],
+  "disclaimer": "NOT_REVIEWED: an exact source-recipe candidate binding is not a real build inventory, source-rights decision, editorial clearance or publication permission."
+}

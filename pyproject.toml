@@ -1,0 +1,12 @@
+[project]
+name = "nobodyworld-bible3d"
+version = "0.1.0"
+description = "Script-only Blender asset production and review (source distribution)"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.bible3d]
+distribution = "source-zip"
+entry = "python -m bible3d"
+# No wheel, installer, globally installed executable or build backend is qualified.
+# Keep the complete source directory intact; no pip installation is needed.

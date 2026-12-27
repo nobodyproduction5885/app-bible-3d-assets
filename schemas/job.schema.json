@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bible3d:job:1",
+  "$comment": "Local v1 editor/structural companion. Python semantic validation, byte verification and exact-baseline checks remain required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mode",
+    "build_id",
+    "recipe_sha256",
+    "runtime_sha256",
+    "blender_version",
+    "profile",
+    "views",
+    "render",
+    "output_root",
+    "base_native"
+  ],
+  "properties": {
+    "schema": {
+      "const": "bible3d.job/1"
+    },
+    "mode": {
+      "enum": [
+        "build",
+        "render"
+      ]
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+    },
+    "recipe_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runtime_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "blender_version": {
+      "type": "string",
+      "pattern": "^(4\\.5|5\\.2)\\.[0-9]+$"
+    },
+    "profile": {
+      "enum": [
+        "draft",
+        "study"
+      ]
+    },
+    "views": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "enum": [
+          "perspective",
+          "front",
+          "side",
+          "top"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "render": {
+      "type": "boolean"
+    },
+    "output_root": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "base_native": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "const": "inputs/base.blend"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

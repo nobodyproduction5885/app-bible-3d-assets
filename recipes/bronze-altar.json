@@ -1,0 +1,53 @@
+{
+  "schema": "bible3d.recipe/1",
+  "asset_id": "bronze-altar",
+  "title": "Bronze Altar — hypothesis A",
+  "generator": "altar.v1",
+  "seed": 23,
+  "parameters": {
+    "width_cubits": 5.0,
+    "depth_cubits": 5.0,
+    "body_height_cubits": 3.0,
+    "cubit_m": 0.4572,
+    "wall_m": 0.065,
+    "horn_height_m": 0.19,
+    "horn_radius_m": 0.065,
+    "horn_curve": 0.32,
+    "grate_fraction": 0.5,
+    "grate_spacing_m": 0.16,
+    "pole_radius_m": 0.035,
+    "pole_extension_m": 0.65,
+    "ring_radius_m": 0.075
+  },
+  "material": {
+    "base_color": [
+      0.32,
+      0.17,
+      0.065
+    ],
+    "roughness": 0.34,
+    "metallic": 0.72
+  },
+  "interpretation": {
+    "id": "altar-hypothesis-a",
+    "status": "unreviewed_reconstruction",
+    "notes": [
+      "UNREVIEWED RECONSTRUCTION: this is a scripted study candidate, not a historically approved model.",
+      "Five-by-five-cubit plan and three-cubit body height are entered from the Exodus 27:1–8 locator; no edition or quotation has been verified by this software.",
+      "0.4572 meters per cubit is an explicit illustrative conversion, not a settled historical cubit length.",
+      "Three cubits is interpreted here as the box/body height. Horn rise is additional; this dimensional interpretation requires editorial review.",
+      "Horn profiles, rings, pole offsets, grating level and spacing, wall thickness and color are selected modeling assumptions.",
+      "The hollow shell uses a simplified solid-color bronze appearance, not a simulated wood-core/metal-overlay construction.",
+      "No fire, victim, blood, human figure or theological conclusion is depicted."
+    ]
+  },
+  "source_references": [
+    {
+      "locator": "Exodus 27:1–8",
+      "edition": null,
+      "kind": "scripture_locator",
+      "status": "unverified_locator",
+      "note": "Research locator only. Verify source edition, wording and feature claims before study/publication approval."
+    }
+  ]
+}

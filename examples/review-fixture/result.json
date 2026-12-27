@@ -1,0 +1,54 @@
+{
+  "schema": "bible3d.result/1",
+  "version": "0.1.0",
+  "build_id": "fixture-9dc5a10005cc4abaaa83d3b97a119e96",
+  "asset_id": "synthetic-vessel",
+  "title": "Synthetic two-handled vessel",
+  "status": "FIXTURE",
+  "mode": "fixture",
+  "recipe_sha256": "c288841ba6c5e2025e4822179a8a2063535ebcbc212551ecaccce60ca8d4ac8c",
+  "runtime_sha256": null,
+  "profile": "synthetic-review-only",
+  "requested_views": [],
+  "render_requested": false,
+  "render_status": "NOT_RUN",
+  "editorial_status": "synthetic",
+  "visual_status": "NOT_REVIEWED",
+  "rights_status": "NOT_REVIEWED",
+  "geometry": {
+    "vertices": 9504,
+    "triangles": 3168,
+    "parts": 3
+  },
+  "toolchain": {
+    "blender": null,
+    "qualification": "NOT_RUN"
+  },
+  "limitations": [
+    "Explicit synthetic GLB for browser/contract testing.",
+    "Not produced or rendered by Blender.",
+    "Not a historical object or publication-approved asset."
+  ],
+  "artifacts": [
+    {
+      "path": "exports/model.glb",
+      "bytes": 268340,
+      "sha256": "9d2ad8e3987b00d17097937058506e6361654f2fbbd24f614af3579cd2870282"
+    },
+    {
+      "path": "exports/parts.json",
+      "bytes": 2117,
+      "sha256": "2a4fd2fed74c91a94906406736282a744aff2ac313afd39adb0c893b8b157a74"
+    },
+    {
+      "path": "inputs/recipe.json",
+      "bytes": 723,
+      "sha256": "c65e8575d7ddf98816d54bf4dc75aa55a2b69d1c3b3d7b8c60405fd87ca8ae0e"
+    },
+    {
+      "path": "reports/glb.json",
+      "bytes": 1375,
+      "sha256": "b2095811afe0602fa347e7550abcf9f5a087f3a5d4c0e1a2db569f0250c71db4"
+    }
+  ]
+}

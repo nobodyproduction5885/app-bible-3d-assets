@@ -1,0 +1,18 @@
+{
+  "schema": "bible3d.profiles/1",
+  "authority": "bible3d.contracts.PROFILES",
+  "profiles": {
+    "draft": {
+      "resolution": 640,
+      "samples": 12,
+      "engine": "CYCLES",
+      "device": "CPU"
+    },
+    "study": {
+      "resolution": 1024,
+      "samples": 32,
+      "engine": "CYCLES",
+      "device": "CPU"
+    }
+  }
+}

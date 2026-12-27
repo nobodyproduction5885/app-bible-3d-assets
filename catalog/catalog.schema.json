@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bible 3D planning catalog 0.1.0 (draft; not a runtime import contract)",
+  "type": "object",
+  "required": [
+    "catalog_version",
+    "created",
+    "owner_repository",
+    "state",
+    "coverage_statement",
+    "authority",
+    "categories",
+    "assets",
+    "legacy_requests",
+    "book_coverage"
+  ],
+  "properties": {
+    "catalog_version": {
+      "const": "0.1.0-planning"
+    },
+    "owner_repository": {
+      "const": "Nobodyworld/app-bible-3d-assets"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "category",
+          "count"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+$"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "title",
+          "kind",
+          "phase",
+          "priority",
+          "status",
+          "evidence_status",
+          "scope",
+          "research_locator_seed",
+          "dependency_categories",
+          "review_note",
+          "source_ids",
+          "planning_basis",
+          "legacy_request_numbers",
+          "technical_gate",
+          "editorial_gate",
+          "visual_gate",
+          "consumer_gate",
+          "rights_gate"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^B3D-[A-Z0-9]+-[0-9]{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phase": {
+            "enum": [
+              "M0",
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "status": {
+            "enum": [
+              "Backlog",
+              "Research",
+              "Specification",
+              "Build",
+              "Review",
+              "Ready",
+              "Blocked",
+              "Deferred",
+              "Retired"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "dependency_categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "legacy_request_numbers": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "uniqueItems": true
+          },
+          "technical_gate": {
+            "enum": [
+              "NOT RUN",
+              "PASS",
+              "FAIL",
+              "SKIPPED"
+            ]
+          },
+          "editorial_gate": {
+            "enum": [
+              "NOT RUN",
+              "PASS",
+              "FAIL",
+              "SKIPPED"
+            ]
+          },
+          "visual_gate": {
+            "enum": [
+              "NOT RUN",
+              "PASS",
+              "FAIL",
+              "SKIPPED"
+            ]
+          },
+          "consumer_gate": {
+            "enum": [
+              "NOT RUN",
+              "PASS",
+              "FAIL",
+              "SKIPPED"
+            ]
+          },
+          "rights_gate": {
+            "enum": [
+              "NOT RUN",
+              "PASS",
+              "FAIL",
+              "SKIPPED"
+            ]
+          }
+        }
+      }
+    },
+    "legacy_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "original_number",
+          "original_title",
+          "mapped_ids",
+          "source_url"
+        ],
+        "properties": {
+          "original_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mapped_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "book_coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "book",
+          "coverage_status",
+          "required_process"
+        ]
+      }
+    }
+  },
+  "description": "Draft validates planning shape only. Unknown fields are retained rather than stripped; source truth, rights, native files, publication and product behavior require separate verification."
+}

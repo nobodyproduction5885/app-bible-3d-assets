@@ -1,0 +1,14 @@
+{
+  "assets": 1359,
+  "categories": 33,
+  "legacy_requests": 41,
+  "book_coverage": 66,
+  "phase_counts": {
+    "M3": 139,
+    "M4": 323,
+    "M6": 701,
+    "M2": 17,
+    "M5": 117,
+    "M7": 62
+  }
+}

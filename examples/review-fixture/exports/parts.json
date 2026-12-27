@@ -1,0 +1,89 @@
+{
+  "schema": "bible3d.parts/1",
+  "asset_id": "synthetic-vessel",
+  "recipe_sha256": "c288841ba6c5e2025e4822179a8a2063535ebcbc212551ecaccce60ca8d4ac8c",
+  "parts": [
+    {
+      "id": "vessel.body",
+      "label": "Hollow vessel",
+      "parameters": [
+        "/parameters/height_m",
+        "/parameters/radius_m",
+        "/parameters/neck_ratio",
+        "/parameters/wall_m",
+        "/parameters/segments"
+      ],
+      "geometry_sha256": "3bed9ab75a4a7c2d1b1fa7ee85bad72b31292d0b8619820b1a4e44d377d7b5a1",
+      "vertices": 818,
+      "triangles": 1632,
+      "bounds_m": {
+        "min": [
+          -0.23,
+          -0.23,
+          0.0
+        ],
+        "max": [
+          0.23,
+          0.23,
+          0.55
+        ]
+      },
+      "coordinate_frame": "RH_Z_UP_FRONT_MINUS_Y",
+      "material": "primary"
+    },
+    {
+      "id": "vessel.handle.left",
+      "label": "Left handle",
+      "parameters": [
+        "/parameters/handles",
+        "/parameters/height_m",
+        "/parameters/radius_m",
+        "/parameters/wall_m"
+      ],
+      "geometry_sha256": "3ba12318defcf9ea7ef78865e9ef05c6998c4d1b41bf886926d7d391ad59b73f",
+      "vertices": 384,
+      "triangles": 768,
+      "bounds_m": {
+        "min": [
+          -0.3139,
+          -0.012,
+          0.2465
+        ],
+        "max": [
+          -0.1139,
+          0.012,
+          0.4465
+        ]
+      },
+      "coordinate_frame": "RH_Z_UP_FRONT_MINUS_Y",
+      "material": "primary"
+    },
+    {
+      "id": "vessel.handle.right",
+      "label": "Right handle",
+      "parameters": [
+        "/parameters/handles",
+        "/parameters/height_m",
+        "/parameters/radius_m",
+        "/parameters/wall_m"
+      ],
+      "geometry_sha256": "1022a2a73a88c63bed10167626d535ce7986b6d2c0a074fa19fe90998817cfae",
+      "vertices": 384,
+      "triangles": 768,
+      "bounds_m": {
+        "min": [
+          0.1139,
+          -0.012,
+          0.2465
+        ],
+        "max": [
+          0.3139,
+          0.012,
+          0.4465
+        ]
+      },
+      "coordinate_frame": "RH_Z_UP_FRONT_MINUS_Y",
+      "material": "primary"
+    }
+  ]
+}

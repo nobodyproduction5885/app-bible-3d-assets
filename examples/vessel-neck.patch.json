@@ -1,0 +1,12 @@
+{
+  "schema": "bible3d.patch/1",
+  "base_recipe_sha256": "c288841ba6c5e2025e4822179a8a2063535ebcbc212551ecaccce60ca8d4ac8c",
+  "reason": "Widen the neck while preserving total height.",
+  "changes": [
+    {
+      "path": "/parameters/neck_ratio",
+      "old": 0.48,
+      "value": 0.55
+    }
+  ]
+}

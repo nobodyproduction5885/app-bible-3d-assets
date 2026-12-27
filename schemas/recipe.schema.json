@@ -1,0 +1,698 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bible3d:recipe:1",
+  "$comment": "Local v1 editor/structural companion. Python semantic validation, byte verification and exact-baseline checks remain required.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "asset_id",
+        "title",
+        "generator",
+        "seed",
+        "parameters",
+        "material",
+        "interpretation",
+        "source_references"
+      ],
+      "properties": {
+        "schema": {
+          "const": "bible3d.recipe/1"
+        },
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "generator": {
+          "const": "vessel.v1"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "height_m",
+            "radius_m",
+            "neck_ratio",
+            "wall_m",
+            "handles",
+            "segments"
+          ],
+          "properties": {
+            "height_m": {
+              "type": "number",
+              "minimum": 0.12,
+              "maximum": 2.0
+            },
+            "radius_m": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 0.7
+            },
+            "neck_ratio": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 0.85
+            },
+            "wall_m": {
+              "type": "number",
+              "minimum": 0.003,
+              "maximum": 0.06
+            },
+            "handles": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2,
+              "enum": [
+                0,
+                2
+              ]
+            },
+            "segments": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 96
+            }
+          }
+        },
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base_color",
+            "roughness",
+            "metallic"
+          ],
+          "properties": {
+            "base_color": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1
+            },
+            "metallic": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "interpretation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+            },
+            "status": {
+              "enum": [
+                "synthetic",
+                "unreviewed_reconstruction"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200
+              }
+            }
+          }
+        },
+        "source_references": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locator",
+              "edition",
+              "kind",
+              "status",
+              "note"
+            ],
+            "properties": {
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "edition": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "scripture_locator",
+                  "project_note"
+                ]
+              },
+              "status": {
+                "const": "unverified_locator"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "asset_id",
+        "title",
+        "generator",
+        "seed",
+        "parameters",
+        "material",
+        "interpretation",
+        "source_references"
+      ],
+      "properties": {
+        "schema": {
+          "const": "bible3d.recipe/1"
+        },
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "generator": {
+          "const": "altar.v1"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width_cubits",
+            "depth_cubits",
+            "body_height_cubits",
+            "cubit_m",
+            "wall_m",
+            "horn_height_m",
+            "horn_radius_m",
+            "horn_curve",
+            "grate_fraction",
+            "grate_spacing_m",
+            "pole_radius_m",
+            "pole_extension_m",
+            "ring_radius_m"
+          ],
+          "properties": {
+            "width_cubits": {
+              "type": "number",
+              "minimum": 5.0,
+              "maximum": 5.0
+            },
+            "depth_cubits": {
+              "type": "number",
+              "minimum": 5.0,
+              "maximum": 5.0
+            },
+            "body_height_cubits": {
+              "type": "number",
+              "minimum": 3.0,
+              "maximum": 3.0
+            },
+            "cubit_m": {
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 0.6
+            },
+            "wall_m": {
+              "type": "number",
+              "minimum": 0.035,
+              "maximum": 0.15
+            },
+            "horn_height_m": {
+              "type": "number",
+              "minimum": 0.08,
+              "maximum": 0.4
+            },
+            "horn_radius_m": {
+              "type": "number",
+              "minimum": 0.025,
+              "maximum": 0.12
+            },
+            "horn_curve": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.8
+            },
+            "grate_fraction": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.7
+            },
+            "grate_spacing_m": {
+              "type": "number",
+              "minimum": 0.08,
+              "maximum": 0.3
+            },
+            "pole_radius_m": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 0.055
+            },
+            "pole_extension_m": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 1.2
+            },
+            "ring_radius_m": {
+              "type": "number",
+              "minimum": 0.06,
+              "maximum": 0.14
+            }
+          }
+        },
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base_color",
+            "roughness",
+            "metallic"
+          ],
+          "properties": {
+            "base_color": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1
+            },
+            "metallic": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "interpretation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+            },
+            "status": {
+              "enum": [
+                "synthetic",
+                "unreviewed_reconstruction"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200
+              }
+            }
+          }
+        },
+        "source_references": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locator",
+              "edition",
+              "kind",
+              "status",
+              "note"
+            ],
+            "properties": {
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "edition": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "scripture_locator",
+                  "project_note"
+                ]
+              },
+              "status": {
+                "const": "unverified_locator"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "interpretation": {
+              "properties": {
+                "status": {
+                  "const": "unreviewed_reconstruction"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "asset_id",
+        "title",
+        "generator",
+        "seed",
+        "parameters",
+        "material",
+        "interpretation",
+        "source_references"
+      ],
+      "properties": {
+        "schema": {
+          "const": "bible3d.recipe/1"
+        },
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "generator": {
+          "const": "altar.v2"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width_cubits",
+            "depth_cubits",
+            "total_height_cubits",
+            "cubit_m",
+            "wall_m",
+            "horn_height_m",
+            "horn_radius_m",
+            "horn_curve",
+            "grate_fraction",
+            "grate_spacing_m",
+            "pole_radius_m",
+            "pole_extension_m",
+            "ring_radius_m"
+          ],
+          "properties": {
+            "width_cubits": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 5
+            },
+            "depth_cubits": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 5
+            },
+            "cubit_m": {
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 0.6
+            },
+            "wall_m": {
+              "type": "number",
+              "minimum": 0.035,
+              "maximum": 0.15
+            },
+            "horn_height_m": {
+              "type": "number",
+              "minimum": 0.08,
+              "maximum": 0.4
+            },
+            "horn_radius_m": {
+              "type": "number",
+              "minimum": 0.025,
+              "maximum": 0.12
+            },
+            "horn_curve": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            },
+            "grate_fraction": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.7
+            },
+            "grate_spacing_m": {
+              "type": "number",
+              "minimum": 0.08,
+              "maximum": 0.3
+            },
+            "pole_radius_m": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 0.055
+            },
+            "pole_extension_m": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 1.2
+            },
+            "ring_radius_m": {
+              "type": "number",
+              "minimum": 0.06,
+              "maximum": 0.14
+            },
+            "total_height_cubits": {
+              "type": "number",
+              "minimum": 3,
+              "maximum": 3
+            }
+          }
+        },
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base_color",
+            "roughness",
+            "metallic"
+          ],
+          "properties": {
+            "base_color": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1
+            },
+            "metallic": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "interpretation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,95}$",
+              "const": "altar-hypothesis-b"
+            },
+            "status": {
+              "enum": [
+                "synthetic",
+                "unreviewed_reconstruction"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200
+              }
+            }
+          }
+        },
+        "source_references": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locator",
+              "edition",
+              "kind",
+              "status",
+              "note"
+            ],
+            "properties": {
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "edition": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "scripture_locator",
+                  "project_note"
+                ]
+              },
+              "status": {
+                "const": "unverified_locator"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "interpretation": {
+              "properties": {
+                "status": {
+                  "const": "unreviewed_reconstruction"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "bible3d.recipe/1",
+  "asset_id": "synthetic-vessel",
+  "title": "Synthetic two-handled vessel",
+  "generator": "vessel.v1",
+  "seed": 23,
+  "parameters": {
+    "height_m": 0.55,
+    "radius_m": 0.23,
+    "neck_ratio": 0.48,
+    "wall_m": 0.015,
+    "handles": 2,
+    "segments": 48
+  },
+  "material": {
+    "base_color": [
+      0.34,
+      0.15,
+      0.065
+    ],
+    "roughness": 0.68,
+    "metallic": 0
+  },
+  "interpretation": {
+    "id": "synthetic-study",
+    "status": "synthetic",
+    "notes": [
+      "Invented technical fixture. No archaeological specimen or biblical attribution.",
+      "The profile, handles and clay color are procedural design choices."
+    ]
+  },
+  "source_references": []
+}
