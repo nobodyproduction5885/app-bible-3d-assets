@@ -28,7 +28,7 @@ if ($Mode -eq 'Plan') {
     return
 }
 if (-not $OutputPath) {
-    $OutputPath = Join-Path $HOME ('Downloads\Bible3D\runs\' + $Mode.ToLowerInvariant() + '-' + [guid]::NewGuid().ToString('N'))
+    $OutputPath = Join-Path $HOME ('Documents\Bible3D\runs\' + $Mode.ToLowerInvariant() + '-' + [guid]::NewGuid().ToString('N'))
 }
 $Arguments = @('-m','bible3d', $Mode.ToLowerInvariant(),'--out',$OutputPath)
 if ($Mode -eq 'Build') {

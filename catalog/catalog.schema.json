@@ -1,25 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Bible 3D planning catalog 0.1.0 (draft; not a runtime import contract)",
+  "title": "Bible3D evaluation planning catalog",
   "type": "object",
   "required": [
     "catalog_version",
-    "created",
     "owner_repository",
-    "state",
-    "coverage_statement",
-    "authority",
     "categories",
     "assets",
-    "legacy_requests",
     "book_coverage"
   ],
   "properties": {
     "catalog_version": {
-      "const": "0.1.0-planning"
+      "const": "evaluation-1"
     },
     "owner_repository": {
-      "const": "Nobodyworld/app-bible-3d-assets"
+      "const": "nobodyproduction5885/app-bible-3d-assets"
     },
     "categories": {
       "type": "array",
@@ -58,21 +53,9 @@
           "title",
           "kind",
           "phase",
-          "priority",
           "status",
-          "evidence_status",
-          "scope",
-          "research_locator_seed",
-          "dependency_categories",
-          "review_note",
-          "source_ids",
-          "planning_basis",
-          "legacy_request_numbers",
           "technical_gate",
-          "editorial_gate",
-          "visual_gate",
-          "consumer_gate",
-          "rights_gate"
+          "research_locator_seed"
         ],
         "properties": {
           "id": {
@@ -107,17 +90,7 @@
             ]
           },
           "status": {
-            "enum": [
-              "Backlog",
-              "Research",
-              "Specification",
-              "Build",
-              "Review",
-              "Ready",
-              "Blocked",
-              "Deferred",
-              "Retired"
-            ]
+            "const": "Backlog"
           },
           "source_ids": {
             "type": "array",
@@ -142,12 +115,7 @@
             "uniqueItems": true
           },
           "technical_gate": {
-            "enum": [
-              "NOT RUN",
-              "PASS",
-              "FAIL",
-              "SKIPPED"
-            ]
+            "const": "NOT RUN"
           },
           "editorial_gate": {
             "enum": [

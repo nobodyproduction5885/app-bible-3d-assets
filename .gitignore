@@ -56,3 +56,9 @@ private-data/
 .user-data/
 *.sqlite-wal
 *.sqlite-shm
+
+# Required offline reviewer and synthetic example
+!ui/dist/
+!ui/dist/*
+!examples/review-fixture/exports/
+!examples/review-fixture/exports/model.glb

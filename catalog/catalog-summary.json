@@ -1,14 +1,14 @@
 {
-  "assets": 1359,
-  "categories": 33,
-  "legacy_requests": 41,
-  "book_coverage": 66,
+  "assets": 69,
+  "categories": 2,
+  "book_coverage": 0,
   "phase_counts": {
-    "M3": 139,
-    "M4": 323,
-    "M6": 701,
-    "M2": 17,
-    "M5": 117,
-    "M7": 62
-  }
+    "M2": 12,
+    "M3": 1,
+    "M4": 1,
+    "M5": 1,
+    "M6": 53,
+    "M7": 1
+  },
+  "scope": "Evaluation exercises only"
 }

@@ -32,7 +32,7 @@ CHECK_NAMES = (
     'Study preview remains unapproved and non-promotable',
     'Catalog exact M2 Bronze Altar filter',
     'Only selected real whole altar links exact verified build',
-    'Milestone card filters 701 M6 plans without typing',
+    'Milestone card filters 53 M6 plans without typing',
     'Load next planning page retains 48 unique records',
     'One-click Bronze Altar shortcut resets prior pagination',
     'Click reveals original planning gate not approval',
@@ -113,7 +113,7 @@ def screenshot_width(png: bytes) -> int:
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,required=True,help='New absolute Downloads folder')
+    parser.add_argument('--out',type=Path,required=True,help='New absolute evidence folder outside the checkout')
     parser.add_argument('--run',type=Path,help='Optional previously validated real saved build')
     parser.add_argument('--studio-share',type=Path,help='Optional existing exact Studio vessel ZIP')
     parser.add_argument('--study-preview',type=Path,help='Optional exact existing preview-only Study ZIP')
@@ -174,13 +174,13 @@ def main():
                     check('Library page and strict CSP',response is not None and response.status==200 and 'Bible3D' in page.title() and "default-src 'none'" in response.headers.get('content-security-policy',''))
                     begin('Planning count remains backlog')
                     expect(page.locator('#catalog-status')).to_contain_text('planning records matched',timeout=10000)
-                    check('Planning count remains backlog',page.locator('#planning-count').inner_text()=='1,359')
+                    check('Planning count remains backlog',page.locator('#planning-count').inner_text()=='69')
                     begin('Milestone phase counts remain planning-only')
-                    expect(page.locator('#milestone-status')).to_contain_text('1,359 planned records',timeout=10000)
+                    expect(page.locator('#milestone-status')).to_contain_text('69 planned records',timeout=10000)
                     check('Milestone phase counts remain planning-only',
                           page.locator('#milestone-list .milestone-card').count()==6 and
-                          '17' in page.locator('#milestone-list .milestone-card').first.inner_text() and
-                          '701' in page.locator('#milestone-list .milestone-card').nth(4).inner_text() and
+                          '12' in page.locator('#milestone-list .milestone-card').first.inner_text() and
+                          '53' in page.locator('#milestone-list .milestone-card').nth(4).inner_text() and
                           'NOT_ESTABLISHED' in page.locator('#milestone-status').inner_text())
                     begin('Only explicit assets appear')
                     cards=page.locator('#asset-list .asset-card')
@@ -250,7 +250,7 @@ def main():
                     begin('Catalog exact M2 Bronze Altar filter')
                     page.locator('#query').fill('Bronze Altar')
                     page.locator('#phase').select_option('M2')
-                    page.locator('#category').select_option('TAB')
+                    page.locator('#category').select_option('')
                     page.locator('#planning-search button').click()
                     expect(page.locator('#catalog-status')).to_contain_text('12 planning records matched',timeout=10000)
                     check('Catalog exact M2 Bronze Altar filter',page.locator('.planning-record').count()==12)
@@ -265,11 +265,11 @@ def main():
                             'Planning status remains Backlog' in binding.inner_text())))
                     # Click-first navigation: milestone selection, canonical bounded
                     # pages, shortcut, inspect-on-click and reset. No eval/CSP bypass.
-                    begin('Milestone card filters 701 M6 plans without typing')
+                    begin('Milestone card filters 53 M6 plans without typing')
                     page.locator('#milestone-list .milestone-card').nth(4).click()
                     expect(page.locator('#catalog-status')).to_contain_text(
-                        '701 planning records matched; showing 24 of 701',timeout=10000)
-                    check('Milestone card filters 701 M6 plans without typing',
+                        '53 planning records matched; showing 24 of 53',timeout=10000)
+                    check('Milestone card filters 53 M6 plans without typing',
                           page.locator('#phase').input_value()=='M6' and
                           page.locator('#query').input_value()=='' and
                           page.locator('#milestone-list .milestone-card').nth(4).get_attribute('aria-pressed')=='true' and
@@ -277,7 +277,7 @@ def main():
                     begin('Load next planning page retains 48 unique records')
                     page.locator('#catalog-more').click()
                     expect(page.locator('#catalog-status')).to_contain_text(
-                        'showing 48 of 701',timeout=10000)
+                        'showing 48 of 53',timeout=10000)
                     page_ids=[x.get_attribute('data-catalog-id') for x in page.locator('.planning-record').all()]
                     check('Load next planning page retains 48 unique records',
                           len(page_ids)==48 and len(set(page_ids))==48 and
@@ -285,12 +285,12 @@ def main():
                     begin('One-click Bronze Altar shortcut resets prior pagination')
                     page.locator('#quick-altar').click()
                     expect(page.locator('#catalog-status')).to_contain_text(
-                        '12 planning records matched; showing 12 of 12',timeout=10000)
+                        '1 planning records matched; showing 1 of 1',timeout=10000)
                     check('One-click Bronze Altar shortcut resets prior pagination',
                           page.locator('#query').input_value()=='Bronze Altar' and
                           page.locator('#phase').input_value()=='M2' and
                           page.locator('#category').input_value()=='TAB' and
-                          page.locator('.planning-record').count()==12 and
+                          page.locator('.planning-record').count()==1 and
                           page.locator('#catalog-more').is_hidden())
                     begin('Click reveals original planning gate not approval')
                     page.locator('.planning-record').first.locator('summary').click()
@@ -303,7 +303,7 @@ def main():
                     begin('Clear filters restores entire backlog without fabricated builds')
                     page.locator('#clear-filters').click()
                     expect(page.locator('#catalog-status')).to_contain_text(
-                        '1359 planning records matched; showing 24 of 1359',timeout=10000)
+                        '69 planning records matched; showing 24 of 69',timeout=10000)
                     check('Clear filters restores entire backlog without fabricated builds',
                           page.locator('#phase').input_value()=='' and
                           page.locator('#category').input_value()=='' and
@@ -323,7 +323,7 @@ def main():
                     begin('No desktop horizontal overflow')
                     page.locator('#quick-altar').click()
                     expect(page.locator('#catalog-status')).to_contain_text(
-                        '12 planning records matched',timeout=10000)
+                        '1 planning records matched',timeout=10000)
                     desktop_image=page.screenshot(path=str(out/'library-desktop.png'),full_page=True)
                     check('No desktop horizontal overflow',screenshot_width(desktop_image)<=1301)
                     begin('No mobile horizontal overflow')

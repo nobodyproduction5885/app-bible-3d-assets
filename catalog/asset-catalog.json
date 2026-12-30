@@ -1,0 +1,709 @@
+{
+  "owner_repository": "nobodyproduction5885/app-bible-3d-assets",
+  "catalog_version": "evaluation-1",
+  "assets": [
+    {
+      "id": "B3D-TAB-001",
+      "category": "Tabernacle furniture components and assemblies",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar — unreviewed recipe",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-001",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — body",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-002",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — horns",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-003",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — grate",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-004",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — rings",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-005",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — poles",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-006",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — height",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-007",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — materials",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-008",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — symmetry",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-009",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — placement",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-010",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — parts",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-011",
+      "category": "Illustrative review exercises",
+      "phase": "M2",
+      "status": "Backlog",
+      "title": "Bronze Altar exercise — scale",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-012",
+      "category": "Illustrative review exercises",
+      "phase": "M3",
+      "status": "Backlog",
+      "title": "Compare widths",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": "See B3D-TAB-001"
+    },
+    {
+      "id": "B3D-DEMO-013",
+      "category": "Illustrative review exercises",
+      "phase": "M4",
+      "status": "Backlog",
+      "title": "Review a parameter patch",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": "See B3D-TAB-001"
+    },
+    {
+      "id": "B3D-DEMO-014",
+      "category": "Illustrative review exercises",
+      "phase": "M5",
+      "status": "Backlog",
+      "title": "Inspect part names",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": "See B3D-TAB-001"
+    },
+    {
+      "id": "B3D-DEMO-015",
+      "category": "Illustrative review exercises",
+      "phase": "M7",
+      "status": "Backlog",
+      "title": "Check a review export",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": "See B3D-TAB-001"
+    },
+    {
+      "id": "B3D-DEMO-016",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — neck, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": "See B3D-TAB-001"
+    },
+    {
+      "id": "B3D-DEMO-017",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — neck, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-018",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — neck, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-019",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — neck, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-020",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — rim, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-021",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — rim, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-022",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — rim, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-023",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — rim, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-024",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — handles, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-025",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — handles, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-026",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — handles, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-027",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — handles, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-028",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — base, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-029",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — base, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-030",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — base, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-031",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — base, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-032",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — body, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-033",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — body, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-034",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — body, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-035",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — body, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-036",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — scale, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-037",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — scale, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-038",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — scale, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-039",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — scale, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-040",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — lighting, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-041",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — lighting, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-042",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — lighting, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-043",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — lighting, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-044",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — silhouette, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-045",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — silhouette, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-046",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — silhouette, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-047",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — silhouette, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-048",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — materials, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-049",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — materials, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-050",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — materials, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-051",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — materials, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-052",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — wall, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-053",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — wall, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-054",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — wall, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-055",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — wall, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-056",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — part names, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-057",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — part names, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-058",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — part names, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-059",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — part names, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-060",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — profile, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-061",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — profile, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-062",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — profile, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-063",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — profile, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-064",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — outline, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-065",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — outline, side view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-066",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — outline, top view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-067",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — outline, perspective view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    },
+    {
+      "id": "B3D-DEMO-068",
+      "category": "Illustrative review exercises",
+      "phase": "M6",
+      "status": "Backlog",
+      "title": "Synthetic vessel — symmetry, front view",
+      "technical_gate": "NOT RUN",
+      "kind": "Evaluation exercise",
+      "research_locator_seed": ""
+    }
+  ],
+  "categories": [
+    {
+      "code": "TAB",
+      "category": "Tabernacle furniture components and assemblies",
+      "count": 1
+    },
+    {
+      "code": "DEMO",
+      "category": "Illustrative review exercises",
+      "count": 68
+    }
+  ],
+  "book_coverage": []
+}

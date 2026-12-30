@@ -19,7 +19,7 @@ MAX_RUNS = 16
 
 def catalog_snapshot():
     catalog = load(CATALOG_FILE, max_bytes=5_000_000)
-    if not isinstance(catalog, dict) or catalog.get('owner_repository') != 'Nobodyworld/app-bible-3d-assets' or catalog.get('catalog_version') != '0.1.0-planning':
+    if not isinstance(catalog, dict) or catalog.get('owner_repository') != 'nobodyproduction5885/app-bible-3d-assets' or catalog.get('catalog_version') != 'evaluation-1':
         raise Error('Unknown planning catalog identity')
     assets = catalog.get('assets')
     categories = catalog.get('categories')
@@ -45,6 +45,10 @@ def catalog_snapshot():
             raise Error('Planning ID/category mismatch')
         if item.get('phase') not in {'M2','M3','M4','M5','M6','M7'} or not isinstance(item.get('title'), str):
             raise Error('Invalid planning title or phase')
+        if (item.get('technical_gate') != 'NOT RUN' or item.get('status') != 'Backlog'
+                or not isinstance(item.get('kind'), str)
+                or not isinstance(item.get('research_locator_seed'), str)):
+            raise Error('Evaluation planning records cannot assert production or acceptance')
         counts[item['category']] += 1
     if any(type(cat.get('count')) is not int or cat['count'] != counts[cat['category']] for cat in categories):
         raise Error('Planning category inventory does not reconcile')
