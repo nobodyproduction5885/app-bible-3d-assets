@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "profile": "bible3d.static-solid/1",
+  "parts": [
+    {
+      "id": "vessel.body",
+      "node": 0,
+      "triangles": 1632,
+      "bounds_gltf_m": {
+        "min": [
+          -0.23000000417232513,
+          0.0,
+          -0.23000000417232513
+        ],
+        "max": [
+          0.23000000417232513,
+          0.550000011920929,
+          0.23000000417232513
+        ]
+      }
+    },
+    {
+      "id": "vessel.handle.left",
+      "node": 1,
+      "triangles": 768,
+      "bounds_gltf_m": {
+        "min": [
+          -0.3138999938964844,
+          0.24650000035762787,
+          -0.012000000104308128
+        ],
+        "max": [
+          -0.11389999836683273,
+          0.4465000033378601,
+          0.012000000104308128
+        ]
+      }
+    },
+    {
+      "id": "vessel.handle.right",
+      "node": 2,
+      "triangles": 768,
+      "bounds_gltf_m": {
+        "min": [
+          0.11389999836683273,
+          0.24650000035762787,
+          -0.012000000104308128
+        ],
+        "max": [
+          0.3138999938964844,
+          0.4465000033378601,
+          0.012000000104308128
+        ]
+      }
+    }
+  ],
+  "vertices": 9504,
+  "triangles": 3168,
+  "coordinate_frame": "glTF_RH_Y_UP_METERS",
+  "scope": "Final GLB structure, finite indexed geometry, normals, solid PBR and semantic IDs; not historical, visual, print or game acceptance."
+}

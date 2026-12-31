@@ -14,13 +14,13 @@ class PlanningCoverageTests(unittest.TestCase):
         cls.catalog, _ = catalog_snapshot()
         cls.bindings = candidate_bindings(cls.catalog)
 
-    def test_all_original_planning_phases_reconcile(self):
+    def test_evaluation_planning_phases_reconcile(self):
         result = summarize_planning_coverage(self.catalog, self.bindings)
         self.assertEqual(result['status'], 'PASS')
-        self.assertEqual(result['total_planning_records'], 1359)
-        self.assertEqual(result['category_count'], 33)
+        self.assertEqual(result['total_planning_records'], 69)
+        self.assertEqual(result['category_count'], 2)
         self.assertEqual({x['phase']: x['planning_records'] for x in result['phases']},
-                         {'M2': 17, 'M3': 139, 'M4': 323, 'M5': 117, 'M6': 701, 'M7': 62})
+                         {'M2': 12, 'M3': 1, 'M4': 1, 'M5': 1, 'M6': 53, 'M7': 1})
         self.assertEqual(result['bound_candidate_records'], 1)
 
     def test_all_backlog_remains_backlog(self):
@@ -39,7 +39,7 @@ class PlanningCoverageTests(unittest.TestCase):
 
     def test_book_coverage_is_explicitly_unaudited(self):
         result = summarize_planning_coverage(self.catalog, self.bindings)
-        self.assertEqual(result['book_register']['entries'], 66)
+        self.assertEqual(result['book_register']['entries'], 0)
         self.assertEqual(result['book_register']['coverage_audit'], 'NOT_ESTABLISHED')
 
     def test_does_not_mutate_catalog_or_candidate_bindings(self):
@@ -80,7 +80,7 @@ class PlanningCoverageTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         summary = json.loads(output.getvalue())
         self.assertEqual(summary['schema'], 'bible3d.planning-coverage/1')
-        self.assertEqual(summary['total_planning_records'], 1359)
+        self.assertEqual(summary['total_planning_records'], 69)
         self.assertFalse(summary['writes_performed'])
 
     def test_missing_binding_set_rejected(self):

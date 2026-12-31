@@ -13,21 +13,21 @@ from bible3d.fixture import create
 class CatalogQueries(unittest.TestCase):
     def test_catalog_counts_and_candidate_scope(self):
         r = library.validate()
-        self.assertEqual((r['assets'],r['categories'],r['book_coverage'],r['candidate_bindings']), (1359,33,66,1))
+        self.assertEqual((r['assets'],r['categories'],r['book_coverage'],r['candidate_bindings']), (69,2,0,1))
         self.assertFalse(r['writes_performed'])
         self.assertEqual(r['local_runs'],'NOT_SCANNED')
     def test_find_bronze_altar_planning_records(self):
-        v = library.search(query='Bronze Altar',phase='M2',category='TAB',limit=3)
+        v = library.search(query='Bronze Altar',phase='M2',limit=3)
         self.assertEqual(v['matched'],12)
         self.assertEqual(v['returned'],3)
-        self.assertEqual([a['id'] for a in v['assets']],['B3D-TAB-001','B3D-TAB-002','B3D-TAB-003'])
+        self.assertEqual([a['id'] for a in v['assets']],['B3D-TAB-001','B3D-DEMO-001','B3D-DEMO-002'])
         self.assertFalse(v['writes_performed'])
     def test_complete_id_excludes_records_that_only_reference_it(self):
         catalog, _ = library.catalog_snapshot()
         references = [row['id'] for row in catalog['assets']
                       if 'B3D-TAB-001' in row.get('research_locator_seed', '')
                       and row['id'] != 'B3D-TAB-001']
-        self.assertEqual(references, [f'B3D-EDU-{n:03}' for n in range(13, 18)])
+        self.assertEqual(references, [f'B3D-DEMO-{n:03}' for n in range(12, 17)])
         for query in ('B3D-TAB-001', ' b3d-tab-001 '):
             with self.subTest(query=query):
                 result = library.search(query=query, limit=24)
@@ -44,7 +44,7 @@ class CatalogQueries(unittest.TestCase):
 
     def test_partial_id_remains_text_search_and_exact_id_respects_filters(self):
         partial = library.search(query='B3D-TAB-00', limit=2000)
-        self.assertIn('B3D-EDU-013', [row['id'] for row in partial['assets']])
+        self.assertIn('B3D-DEMO-012', [row['id'] for row in partial['assets']])
         self.assertEqual(library.search(query='B3D-TAB-001', phase='M6')['matched'], 0)
         self.assertEqual(library.search(query='B3D-TAB-001', offset=1)['returned'], 0)
 
@@ -57,19 +57,19 @@ class CatalogQueries(unittest.TestCase):
         second=library.search(phase='M6',limit=24,offset=first['next_offset'])
         all_rows=library.search(phase='M6',limit=2000)
         self.assertEqual((first['matched'],first['returned'],first['offset'],first['next_offset']),
-                         (701,24,0,24))
+                         (53,24,0,24))
         self.assertEqual((second['matched'],second['returned'],second['offset'],second['next_offset']),
-                         (701,24,24,48))
+                         (53,24,24,48))
         self.assertEqual(first['assets']+second['assets'],all_rows['assets'][:48])
         self.assertEqual(len({a['id'] for a in first['assets']+second['assets']}),48)
         self.assertTrue(all(a['status']=='Backlog' for a in first['assets']+second['assets']))
         self.assertFalse(first['writes_performed'])
         self.assertFalse(second['writes_performed'])
     def test_catalog_offset_last_and_empty_pages(self):
-        tail=library.search(phase='M6',limit=24,offset=696)
+        tail=library.search(phase='M6',limit=24,offset=48)
         self.assertEqual((tail['matched'],tail['returned'],tail['offset'],tail['next_offset']),
-                         (701,5,696,None))
-        past=library.search(phase='M6',limit=24,offset=701)
+                         (53,5,48,None))
+        past=library.search(phase='M6',limit=24,offset=53)
         self.assertEqual((past['returned'],past['next_offset'],past['assets']),(0,None,[]))
         self.assertEqual(library.search(query='Bronze Altar',phase='M2',category='TAB',
                                         limit=24,offset=12)['next_offset'],None)
@@ -85,7 +85,7 @@ class CatalogQueries(unittest.TestCase):
         self.assertEqual(a['candidate_binding']['disposition'],'CANDIDATE_UNREVIEWED')
         self.assertEqual(a['existing_runs'],'NOT_DISCOVERED')
     def test_unbound_planning_records_remain_unknown(self):
-        r=library.detail('B3D-TAB-002')
+        r=library.detail('B3D-DEMO-001')
         self.assertIsNone(r['candidate_binding'])
     def test_unknown_and_case_changed_id_rejected(self):
         for value in ('B3D-TAB-9999','b3d-tab-001','../B3D-TAB-001'):
@@ -93,6 +93,13 @@ class CatalogQueries(unittest.TestCase):
     def test_unknown_category_status_phase_limit_rejected(self):
         for opts in ({'category':'missing'}, {'status':'approved'}, {'phase':'M8'}, {'limit':0}, {'limit':2001}, {'query':'x'*201}):
             with self.subTest(opts=opts),self.assertRaises(Error):library.search(**opts)
+    def test_public_catalog_refuses_claimed_production(self):
+        for key, value in [('status','Ready'),('technical_gate','PASS')]:
+            c=load(library.CATALOG_FILE)
+            c['assets'][0][key]=value
+            with patch('bible3d.library.load',return_value=c), self.assertRaises(Error):
+                library.catalog_snapshot()
+
     def test_duplicate_id_rejected_without_mutation(self):
         c=load(library.CATALOG_FILE,max_bytes=5_000_000)
         c['assets'].append(copy.deepcopy(c['assets'][0]))
@@ -127,7 +134,7 @@ class CatalogCli(unittest.TestCase):
         self.assertEqual(record['candidate_bindings'],1)
 
     def test_cli_catalog_list_filters(self):
-        rc,record=self.invoke(['list','--query','bronze altar','--phase','M2','--category','TAB','--limit','2'])
+        rc,record=self.invoke(['list','--query','bronze altar','--phase','M2','--limit','2'])
         self.assertEqual(rc,0)
         self.assertEqual(record['matched'],12)
         self.assertEqual(record['returned'],2)
@@ -164,7 +171,7 @@ class ExplicitLocalRuns(unittest.TestCase):
         with self.assertRaisesRegex(Error,'STALE_OR_UNMAPPED'):
             library.runs([self.run_dir.absolute()],catalog_id='B3D-TAB-001')
     def test_unbound_planning_record_rejected(self):
-        with self.assertRaises(Error):library.runs([self.run_dir.absolute()],catalog_id='B3D-TAB-002')
+        with self.assertRaises(Error):library.runs([self.run_dir.absolute()],catalog_id='B3D-DEMO-001')
     def test_duplicates_rejected(self):
         with self.assertRaises(Error):library.runs([self.run_dir.absolute(),self.run_dir.absolute()])
     def test_relative_and_unbounded_run_list_rejected(self):

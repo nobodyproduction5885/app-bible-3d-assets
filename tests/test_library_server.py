@@ -97,7 +97,7 @@ class LibraryWebTests(unittest.TestCase):
         status,body,_=self.fetch('api/library')
         self.assertEqual(status,200)
         data=json.loads(body)
-        self.assertEqual(data['planning_records'],1359)
+        self.assertEqual(data['planning_records'],69)
         self.assertEqual(data['synthetic_fixtures'],1)
         self.assertEqual(data['validated_saved_builds'],0)
         self.assertEqual(data['runs'][0]['classification'],'SYNTHETIC_FIXTURE_ONLY')
@@ -124,11 +124,11 @@ class LibraryWebTests(unittest.TestCase):
         summary = json.loads(body)
         coverage = summary['coverage']
         self.assertEqual(coverage['schema'], 'bible3d.planning-coverage/1')
-        self.assertEqual(coverage['total_planning_records'], 1359)
+        self.assertEqual(coverage['total_planning_records'], 69)
         self.assertEqual(coverage['produced_assets'], 'NOT_SCANNED_OR_INFERRED')
         self.assertEqual(coverage['book_register']['coverage_audit'], 'NOT_ESTABLISHED')
         self.assertEqual({x['phase']:x['planning_records'] for x in coverage['phases']},
-                         {'M2':17,'M3':139,'M4':323,'M5':117,'M6':701,'M7':62})
+                         {'M2':12,'M3':1,'M4':1,'M5':1,'M6':53,'M7':1})
         self.assertFalse(coverage['writes_performed'])
 
     def test_synthetic_fixture_has_no_planning_build_binding(self):
@@ -153,7 +153,7 @@ class LibraryWebTests(unittest.TestCase):
             self.assertEqual(self.fetch('api/catalog?limit=24&offset=24')[0], 409)
 
     def test_catalog_filters_and_limit_are_read_only(self):
-        status,body,_=self.fetch('api/catalog?limit=4&q=bronze%20altar&phase=M2&category=TAB')
+        status,body,_=self.fetch('api/catalog?limit=4&q=bronze%20altar&phase=M2&category=DEMO')
         self.assertEqual(status,200)
         data=json.loads(body)
         self.assertEqual(data['returned'],4)
@@ -174,16 +174,16 @@ class LibraryWebTests(unittest.TestCase):
         first=json.loads(self.fetch('api/catalog?phase=M6&limit=24&offset=0')[1])
         second=json.loads(self.fetch('api/catalog?phase=M6&limit=24&offset=24')[1])
         self.assertEqual((first['matched'],first['returned'],first['offset'],first['next_offset']),
-                         (701,24,0,24))
+                         (53,24,0,24))
         self.assertEqual((second['matched'],second['returned'],second['offset'],second['next_offset']),
-                         (701,24,24,48))
+                         (53,24,24,48))
         self.assertEqual(len({row['id'] for row in first['assets']+second['assets']}),48)
         self.assertTrue(all(row['status']=='Backlog' for row in second['assets']))
         self.assertFalse(second['writes_performed'])
         self.assertNotIn(str(self.root).encode(),self.fetch('api/catalog?phase=M6&limit=24&offset=24')[1])
-        last=json.loads(self.fetch('api/catalog?phase=M6&limit=24&offset=696')[1])
+        last=json.loads(self.fetch('api/catalog?phase=M6&limit=24&offset=48')[1])
         self.assertEqual((last['returned'],last['next_offset']),(5,None))
-        empty=json.loads(self.fetch('api/catalog?phase=M6&limit=24&offset=701')[1])
+        empty=json.loads(self.fetch('api/catalog?phase=M6&limit=24&offset=53')[1])
         self.assertEqual((empty['returned'],empty['assets'],empty['next_offset']),(0,[],None))
     def test_exact_run_opens_existing_reviewer(self):
         status,body,_=self.fetch('runs/0/')

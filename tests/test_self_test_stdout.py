@@ -21,7 +21,7 @@ class SelfTestJsonStdoutTests(unittest.TestCase):
         test_stderr = io.StringIO()
         # Discovery is substituted ONLY for this CLI invocation. Do not run
         # the suite under test (which would recursively discover this test).
-        with patch.object(unittest.defaultTestLoader, "discover",
+        with patch.object(cli, "source_tests",
                           return_value=unittest.TestSuite([case])):
             with redirect_stdout(test_stdout), redirect_stderr(test_stderr):
                 exit_code = cli.main(["self-test"])

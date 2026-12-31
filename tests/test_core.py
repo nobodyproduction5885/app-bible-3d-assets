@@ -334,7 +334,7 @@ class CLI(unittest.TestCase):
     def test_validation_error_cli(self):
         p,r=self.command('validate','--recipe','missing-file.json');self.assertNotEqual(p.returncode,0);self.assertEqual(r['status'],'FAIL')
     def test_catalog_count(self):
-        p,r=self.command('catalog','validate');self.assertEqual(r['assets'],1359);self.assertEqual(r['categories'],33)
+        p,r=self.command('catalog','validate');self.assertEqual(r['assets'],69);self.assertEqual(r['categories'],2)
     def test_evidence_no_false_verification(self):
         p,r=self.command('evidence','validate','--recipe','bronze-altar');self.assertEqual(r['source_verification'],'NOT_ESTABLISHED')
 
